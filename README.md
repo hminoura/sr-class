@@ -15,7 +15,7 @@
 \studentid{2A00}
 \author{鈴鹿 太郎}
 \supervisor{三重 花子 教授}
-\date{令和8年1月22日}
+\date{令和9年1月22日}
 
 \begin{document}
 \maketitle
@@ -42,7 +42,7 @@
 \studentid{2A00}
 \author{鈴鹿 太郎}
 \supervisor{三重 花子 教授}
-\date{令和8年3月}
+\date{令和9年3月}
 
 \begin{document}
 \maketitle
