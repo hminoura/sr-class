@@ -1,0 +1,170 @@
+\documentclass{srpaper}
+\usepackage{float} % [H] で図表を記述した位置に置く
+\usepackage{fancyvrb}
+
+\DefineVerbatimEnvironment{code}{Verbatim}{
+  fontsize=\small,
+  frame=lines,
+  framesep=2mm,
+  numbers=none,
+  numbersep=2mm,
+  xleftmargin=8mm
+}
+
+\title{特別研究論文クラスの使い方}
+\englishtitle{Using the Special Research Paper Class}
+\studentid{2A00}
+\author{鈴鹿　太郎}
+\supervisor{三重　花子 教授}
+\date{令和8年1月22日}
+
+\begin{document}
+\maketitle
+
+\section{表紙付きのサンプル原稿}
+
+\verb|srpaper.cls| と原稿を同じフォルダーに置き、
+原稿を UTF-8 で保存する。以下は、表紙と本文を出力する最小例である。
+
+\begin{code}
+\documentclass{srpaper}
+
+\title{特別研究論文の標題}
+\englishtitle{Title of the Special Research Paper}
+\studentid{2A00}
+\author{鈴鹿　太郎}
+\supervisor{三重　花子 教授}
+\date{令和8年1月22日}
+
+\begin{document}
+\maketitle
+
+ここに本文を書く。
+\end{document}
+\end{code}
+
+\section{クラスの使い方}
+
+\subsection{表紙の作成}
+
+プリアンブル\footnote{%
+  \texttt{\string\documentclass} から
+  \texttt{\string\begin\string{document\string}} の直前までの部分。}に表~\ref{tab:cover-commands} の項目を設定する。
+本文の先頭に \verb|\maketitle| を置くと、表紙が作成される。
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{表紙の設定に使うコマンド}
+  \label{tab:cover-commands}
+  \begin{tabular}{ll}
+    \hline
+    コマンド & 説明 \\
+    \hline
+    \verb|\title{...}|        & 和文標題を指定する。\\
+    \verb|\englishtitle{...}| & 英文標題を指定する。\\
+    \verb|\studentid{...}|    & 出席番号を指定する。\\
+    \verb|\author{...}|       & 氏名を指定する。\\
+    \verb|\supervisor{...}|   & 指導教員を指定する。\\
+    \verb|\date{...}|         & 提出日を指定する。\\
+    \verb|\college{...}|      & 学校名を変更する（任意）。\\
+    \verb|\department{...}|   & 専攻名を変更する（任意）。\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{quote}
+\small
+\noindent\textbf{補足：表紙の標題}\par
+和文標題・英文標題は、欄内に収まれば1行で組まれる。
+2行になる場合は1行上から書き始め、最終行と罫線の位置は変わらない。
+和文・英文ともに、3行以上になる標題には対応していない。
+警告が出た場合は、標題を2行以内に収まるよう短くすること。
+\end{quote}
+
+\subsection{本文の書式}
+
+本文の余白は上下20\,mm、左右25\,mmである。
+文字サイズは10.5\,pt、行送りは8.5\,mmである。
+字下げのない本文行に全角40字が入るように、和文の字間を調整する。
+
+\subsection{図表の書式}
+
+キャプションの番号は、図では「図1」、表では「表1」のように表示される。
+
+また、\verb|\listoffigures| と \verb|\listoftables| で、それぞれ「図一覧」と「表一覧」を出力する。
+
+
+\clearpage
+\section{コンパイルとPDFの作成}
+
+表~\ref{tab:engines} に処理系ごとのPDFの作成手順を示す。
+図~\ref{fig:workflow} は原稿からPDFを作成する流れである。
+
+\begin{table}[H]
+  \centering
+  \caption{処理系ごとのPDF作成手順}
+  \label{tab:engines}
+  \begin{tabular}{ll}
+    \hline
+    処理系 & PDFの作成方法 \\
+    \hline
+    LuaLaTeX & PDFを直接出力する。\\
+    pLaTeX   & DVIを出力し、\texttt{dvipdfmx} でPDFに変換する。\\
+    upLaTeX  & DVIを出力し、\texttt{dvipdfmx} でPDFに変換する。\\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\texttt{sample.tex}}
+  \quad $\longrightarrow$ \quad
+  \fbox{組版・必要に応じて変換}
+  \quad $\longrightarrow$ \quad
+  \fbox{PDF}
+  \caption{原稿からPDFを作成する流れ}
+  \label{fig:workflow}
+\end{figure}
+
+\subsection{処理系ごとの実行例}
+
+図表の参照番号と一覧を確定するため、同じ処理系で2回組版する。
+
+\subsubsection{LuaLaTeX の場合}
+\begin{code}
+lualatex sample.tex
+lualatex sample.tex
+\end{code}
+
+\subsubsection{pLaTeX の場合}
+\begin{code}
+platex sample.tex
+platex sample.tex
+dvipdfmx sample.dvi
+\end{code}
+
+\subsubsection{upLaTeX の場合}
+\begin{code}
+uplatex sample.tex
+uplatex sample.tex
+dvipdfmx sample.dvi
+\end{code}
+
+最近のTeX Liveなど、UTF-8の原稿をそのまま読める環境では文字コードの指定は不要である。
+pLaTeX・upLaTeXでは、必要に応じて次のオプションを使う。
+\begin{itemize}
+  \item \verb|-kanji=utf8|：UTF-8を明示する。
+  \item \verb|-kanji=sjis|：既存のShift\_JIS原稿に使う。
+  \item \verb|-guess-input-enc|：入力文字コードを自動判定する。
+\end{itemize}
+
+% ---------- 表一覧 ----------
+\clearpage
+\listoftables
+
+% ---------- 図一覧 ----------
+\clearpage
+\listoffigures
+
+\end{document}

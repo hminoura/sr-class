@@ -1,0 +1,34 @@
+\documentclass{srabstract}
+
+\title{特別研究論文の英文要旨用LaTeXクラス}
+\englishtitle{A LaTeX Class for English Abstracts of Special Research Papers}
+\studentid{2A00}
+\author{鈴鹿 太郎}
+\supervisor{三重 花子 教授}
+\date{令和8年3月}
+
+\begin{document}
+\maketitle
+
+ This abstract describes a LaTeX class for preparing English abstracts for
+special research papers at the National Institute of Technology, Suzuka
+College. It complements the class used for the full paper. The paper
+class creates a separate cover and supports numbered figures, tables,
+and cross references. The abstract class instead places the title block
+and the summary on the same page.
+
+ Both classes take the Japanese and English titles, student number,
+author name, and supervisor name from the preamble. The abstract uses
+the completion month and year rather than the paper submission date.
+The title block includes the affiliation, and a blank line separates
+the supervisor information from the summary. The abstract is typeset on
+A4 paper with a font size of 10.5 points and a baseline spacing of
+18 points. No page number appears on the abstract.
+
+ The source is saved as UTF-8. LuaLaTeX generates a PDF directly,
+whereas pLaTeX and upLaTeX produce a DVI file that dvipdfmx converts
+to PDF. The abstract example has no cross references or lists, so it
+needs only one typesetting pass. These defaults let authors use the same
+information for both documents while keeping the abstract concise
+and separate from the full paper.
+\end{document}

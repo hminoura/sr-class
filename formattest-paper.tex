@@ -1,0 +1,54 @@
+\documentclass{srpaper}
+
+\studentid{2A00}
+\author{鈴鹿　太郎}
+\supervisor{三重　花子 教授}
+\date{令和8年1月22日}
+\college{鈴鹿工業高等専門学校専攻科}
+\department{総合イノベーション工学専攻}
+
+\ExplSyntaxOn
+
+% 0～9 を全角1字の漢数字にする。
+\cs_new:Npn \srptest_digit:n #1
+  {
+    \int_case:nn {#1}
+      {
+        {0}{零} {1}{一} {2}{二} {3}{三} {4}{四}
+        {5}{五} {6}{六} {7}{七} {8}{八} {9}{九}
+      }
+  }
+
+% 1ブロックは番号2字＋繰り返し30字＋末尾8字＝40字。
+% 60ブロックを連結し、改行も改ページも指定しない。
+\NewDocumentCommand{\FormatTestBody}{}
+  {
+    \int_step_inline:nn {60}
+      {
+        \srptest_digit:n { \int_div_truncate:nn {##1} {10} }
+        \srptest_digit:n { \int_mod:nn {##1} {10} }
+        一二三四五六七八九十
+        一二三四五六七八九十
+        一二三四五六七八九十
+        一二三四五六七八
+      }
+  }
+
+\ExplSyntaxOff
+
+\begin{document}
+
+% PDF 1ページ目：和文・英文ともに1行。
+\title{特別研究論文の書式}
+\englishtitle{Special Research Paper Format}
+\maketitle
+
+% PDF 2ページ目：和文・英文ともに自動で2行に折り返す。
+\title{鈴鹿工業高等専門学校専攻科における特別研究論文の表紙および本文の書式に関する検証}
+\englishtitle{Verification of the Cover Layout and Body Text Format for Special Research Papers}
+\maketitle
+
+% PDF 3ページ目以降：本文の1行40字と行送りを確認する。字下げだけを無効にする。
+\noindent\FormatTestBody\par
+
+\end{document}
