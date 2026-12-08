@@ -151,8 +151,7 @@
     %
     \srp@at{118}{167}{\srp@small\srp@college}%
     \srp@at{118}{173.4}{\srp@small\srp@department}%
-    \srp@at{118}{179.8}{\srp@small\srp@studentid}%
-    \srp@at{146}{179.8}{\srp@small 氏名\quad\@author}%
+    \srp@at{118}{179.8}{\srp@small\srp@studentid\hspace{\srp@fullwidth}\@author}%
     \srp@at{118}{186.2}{\srp@small 指導教員\quad\srp@supervisor}%
     %
     \srp@centerat{250}{\srp@small 提出日\quad\@date}%

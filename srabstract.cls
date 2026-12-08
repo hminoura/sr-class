@@ -98,7 +98,7 @@
     \vskip\sra@lineheight
     \hbox{\strut\sra@college\quad\sra@department
       \ifx\@date\@empty\else\qquad\@date 修了\fi}%
-    \hbox{\strut\hspace{67mm}\makebox[29mm][l]{\sra@studentid}氏名\quad\@author}%
+    \hbox{\strut\hspace{120mm}\sra@studentid\quad\@author}%
     \hbox{\strut 指導教員\quad\sra@supervisor}%
   }%
   \nobreak\vskip\sra@lineheight
